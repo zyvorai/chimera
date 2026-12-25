@@ -1,6 +1,6 @@
 # Chimera: support subscriptions
 
-Chimera is source-available software under the Zyvor Production Licence v2.0. A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0 ([pricing](https://zyvor.dev/pricing)).
+Chimera is source-available software under the Zyvor Production Licence v2.0. Under the [Free Use Addendum](https://github.com/zyvorai/chimera/blob/main/FREE-USE-ADDENDUM.md), evaluation is free for 60 days on any number of nodes (no production use), and use on up to 3 nodes for your own internal operations, production included, is free; beyond that a paid Order is needed.
 
 Teams that want supported releases and defined response targets can buy an annual **support subscription** from Zyvor.
 
