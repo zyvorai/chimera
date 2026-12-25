@@ -2,7 +2,7 @@
 
 Project layout, the Command Center, personas, Transiva use, fixtures, configuration and admin APIs.
 
-[Back to the README](../README.md)
+[Back to the README](https://github.com/zyvorai/chimera/blob/main/README.md)
 
 ### Project layout
 
