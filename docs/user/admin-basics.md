@@ -11,8 +11,8 @@ hero:
 | Public host | `public_host` for NFC URLs (use real hostname for remote clients) |
 | TLS | `tls: true` or `CHIMERA_TLS=true` — self-signed HTTPS |
 | Simulator auth | `username` / `password` — default `administrator@vsphere.local` / `vmware` (also used by Nutanix/Hyper-V basic auth; AWS access key / secret; Azure subscription ID / bearer token) |
-| Admin UI login | Default `admin` / `admin`; `CHIMERA_ADMIN_USERNAME` / `CHIMERA_ADMIN_PASSWORD`; changeable in Settings drawer (vSphere only) |
-| Admin API token | `admin_token` — default `chimera-admin` (Bearer for curl/scenario scripts) |
+| Admin UI login | User `admin`, password generated on first start; `CHIMERA_ADMIN_USERNAME` / `CHIMERA_ADMIN_PASSWORD`; changeable in Settings drawer (vSphere only) |
+| Admin API token | `admin_token` — generated on first start (Bearer for curl/scenario scripts) |
 | Fixtures | `fixture_vmdk`, `fixture_vmdk_dir`, `fixture_vmdk_dirs`, `fixture_size_mb` (vSphere NFC path) |
 | Estate shape | `datacenters`, `clusters`, `hosts_per_cluster`, `datastores`, `vms_per_pool` |
 | Packages | `make package` → `.deb`/`.rpm`; systemd unit `chimera.service` |

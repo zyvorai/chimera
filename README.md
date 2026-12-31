@@ -34,11 +34,9 @@ Chimera ready
   username: administrator@vsphere.local
   password: vmware
   admin:    http://localhost:8989/__chimera/
-  login:    admin / admin
-  token:    chimera-admin
+  login:    admin / <password> (generated, kept in <file>)
+  token:    <token> (generated, kept in <file>)
   sample VM path: /DC0/vm/DC0_C0_RP0_VM0
-  ⚠ Using default admin credentials (admin/admin), reachable on all interfaces by default —
-    set CHIMERA_ADMIN_USERNAME/CHIMERA_ADMIN_PASSWORD (or change it in the dashboard's Settings) to change them.
 ```
 
 Open the Command Center — `/` also redirects here:
@@ -47,7 +45,7 @@ Open the Command Center — `/` also redirects here:
 http://localhost:8989/__chimera/
 ```
 
-The browser dashboard itself is a full-page login gate — nothing renders until you log in with `admin`/`admin` (printed at startup, changeable from the dashboard's Settings panel or `CHIMERA_ADMIN_USERNAME`/`CHIMERA_ADMIN_PASSWORD`). That's a frontend-only gate, though: the underlying read APIs (health, bootstrap, inventory, telemetry, VMDK list) stay public in the disposable lab regardless, so scripts/CI can still poll them directly without a token. Chimera listens on `0.0.0.0` by default, so change the admin login before exposing an instance beyond your own machine.
+The browser dashboard itself is a full-page login gate — nothing renders until you log in as `admin`. There is no default password or API token: set `CHIMERA_ADMIN_PASSWORD` and `CHIMERA_ADMIN_TOKEN`, or let Chimera generate them on first start, print them once and keep them (`CHIMERA_STATE_DIR`, else `/var/lib/chimera` for the packaged service, else the `chimera` folder in your user configuration directory). That's a frontend-only gate, though: the underlying read APIs (health, bootstrap, inventory, telemetry, VMDK list) stay public in the disposable lab regardless, so scripts/CI can still poll them directly without a token. Chimera listens on `0.0.0.0` by default, and the simulated vCenter login is public, so do not expose an instance to untrusted networks.
 
 Run the end-to-end client probe:
 

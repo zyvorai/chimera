@@ -17,22 +17,10 @@ func TestDefaultListensOnAllInterfaces(t *testing.T) {
 	}
 }
 
-func TestDefaultAdminCredentials(t *testing.T) {
-	cfg := Default()
-	if cfg.AdminUsername != "admin" || cfg.AdminPassword != "admin" {
-		t.Fatalf("AdminUsername/AdminPassword=%q/%q, want admin/admin", cfg.AdminUsername, cfg.AdminPassword)
-	}
-}
-
 func TestValidateRejectsBlankAdminCredentials(t *testing.T) {
 	cfg := Default()
 	cfg.AdminUsername = ""
 	if err := cfg.Validate(); err == nil {
 		t.Fatal("expected error for blank admin_username")
-	}
-	cfg = Default()
-	cfg.AdminPassword = ""
-	if err := cfg.Validate(); err == nil {
-		t.Fatal("expected error for blank admin_password")
 	}
 }

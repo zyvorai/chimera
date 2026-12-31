@@ -47,6 +47,14 @@ func Start(ctx context.Context, cfg config.Config) (*Lab, error) {
 	case "nutanix", "hyperv", "aws", "azure":
 		return StartHTTPPersona(ctx, cfg)
 	}
+	// An empty token would leave the admin API open and an empty password would
+	// accept a blank login, so never start with either.
+	if cfg.AdminToken == "" {
+		cfg.AdminToken = config.RandomSecret()
+	}
+	if cfg.AdminPassword == "" {
+		cfg.AdminPassword = config.RandomSecret()
+	}
 	model := simulator.VPX()
 	model.Datacenter = cfg.Datacenters
 	model.Cluster = cfg.Clusters

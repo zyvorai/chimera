@@ -1,5 +1,4 @@
-# The credentials below are public defaults, so the port is published on loopback only. Change them
-# before setting CHIMERA_BIND to expose it.
+# The simulated vCenter login below is public, so the port is published on loopback only.
 services:
   chimera:
     build: .
@@ -10,7 +9,9 @@ services:
       CHIMERA_PUBLIC_HOST: "localhost:8989"
       CHIMERA_USERNAME: "administrator@vsphere.local"
       CHIMERA_PASSWORD: "vmware"
-      CHIMERA_ADMIN_TOKEN: "chimera-admin"
+      # Unset admin credentials are generated and printed by `docker compose logs chimera`.
+      CHIMERA_ADMIN_TOKEN: "${CHIMERA_ADMIN_TOKEN:-}"
+      CHIMERA_ADMIN_PASSWORD: "${CHIMERA_ADMIN_PASSWORD:-}"
       CHIMERA_VMS_PER_POOL: "4"
       CHIMERA_FIXTURE_SIZE_MB: "16"
       # To test with a real VMDK, mount it and uncomment:

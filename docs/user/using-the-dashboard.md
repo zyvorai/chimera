@@ -37,7 +37,7 @@ Chimera's **Command Center** is a single-page infrastructure console embedded in
 
 | Symptom | Check |
 |---------|--------|
-| Login loop | Defaults `admin`/`admin`; or values set via Settings / `CHIMERA_ADMIN_*` |
+| Login loop | User `admin` with the password set via Settings / `CHIMERA_ADMIN_*`, or the generated one |
 | Empty inventory | Simulator counts in config; restart after config changes |
 | No KPI movement | Clients must hit `/sdk`, not `/__chimera/` |
 | Self-test fails | URL must be the SDK (`/sdk`), not Command Center |

@@ -60,9 +60,9 @@ func Default() Config {
 		VMsPerPool:     3,
 		AutostartVMs:   false,
 		SOAPDelayMS:    0,
-		AdminToken:     "chimera-admin",
+		AdminToken:     "", // no default; see ResolveAdminSecrets
 		AdminUsername:  "admin",
-		AdminPassword:  "admin",
+		AdminPassword:  "",
 		FixtureVMDK:    "",
 		FixtureVMDKDir: "",
 		FixtureSizeMB:  16,
@@ -100,8 +100,8 @@ func (c Config) Validate() error {
 	if c.Username == "" || c.Password == "" {
 		return errors.New("username and password are required")
 	}
-	if c.AdminUsername == "" || c.AdminPassword == "" {
-		return errors.New("admin_username and admin_password are required")
+	if c.AdminUsername == "" {
+		return errors.New("admin_username is required")
 	}
 	if c.Datacenters < 1 || c.Datastores < 1 || c.VMsPerPool < 1 {
 		return errors.New("datacenters, datastores, and vms_per_pool must be >= 1")

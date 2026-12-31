@@ -42,7 +42,7 @@ The embedded, zero-dependency dashboard is a full infrastructure command center:
 - VMDK Library: upload a `.vmdk` straight from the browser, or browse and pin a file already staged on the host — with an optional manual VM assignment that overrides the automatic name/round-robin matching. `fixture_vmdk_dir` scanning recurses into subdirectories and supports additional read-only watch directories
 - deterministic scenario launcher for clean, slow, flaky and resume paths
 - slide-over Fault Studio for latency, status codes, API/NFC failures, stream drops and bandwidth caps
-- real username/password login (default `admin`/`admin`, changeable from the dashboard's Settings panel) gating every mutating control
+- real username/password login (user `admin`, no default password, changeable from the dashboard's Settings panel) gating every mutating control
 - a Settings panel showing the listen address and letting an operator change the admin login live, no restart needed
 - responsive desktop/tablet/mobile UI
 - no Node/npm runtime and no external CDN dependencies
@@ -64,7 +64,7 @@ See [`docs/UX.md`](UX.md).
 - HTTP `Range` / 206 resume behavior
 - deterministic connection drops, 4xx/5xx faults, latency and bandwidth limits
 - self-signed HTTPS option (`CHIMERA_TLS=true`)
-- admin health/state/scenario APIs, gated by a real login (default `admin`/`admin`, changeable)
+- admin health/state/scenario APIs, gated by a real login (user `admin`, no default password)
 
 ### Nutanix + Hyper-V personas — available
 
@@ -174,9 +174,9 @@ For the full downstream chain — Chimera → `transiva-export` → h2kvm conver
 | `datastores` | `CHIMERA_DATASTORES` | `1` |
 | `vms_per_pool` | `CHIMERA_VMS_PER_POOL` | `3` |
 | `soap_delay_ms` | `CHIMERA_SOAP_DELAY_MS` | `0` |
-| `admin_token` | `CHIMERA_ADMIN_TOKEN` | `chimera-admin` |
+| `admin_token` | `CHIMERA_ADMIN_TOKEN` | generated once |
 | `admin_username` | `CHIMERA_ADMIN_USERNAME` | `admin` |
-| `admin_password` | `CHIMERA_ADMIN_PASSWORD` | `admin` |
+| `admin_password` | `CHIMERA_ADMIN_PASSWORD` | generated once |
 | `fixture_vmdk` | `CHIMERA_FIXTURE_VMDK` | generated fixture |
 | `fixture_vmdk_dir` | `CHIMERA_FIXTURE_VMDK_DIR` | generated fixture |
 | `fixture_vmdk_dirs` | `CHIMERA_FIXTURE_VMDK_DIRS` (comma-separated) | none |
@@ -199,12 +199,12 @@ POST /__chimera/login
 
 `GET /__chimera/api/telemetry` returns gateway-derived live metrics and a bounded recent-request feed. Dashboard polling under `/__chimera` is intentionally excluded from those counters so the UI does not create its own traffic metrics.
 
-`POST /__chimera/login` exchanges an `{"username","password"}` body (default `admin`/`admin`) for the admin bearer token — this is what the dashboard's login form calls; scripts can call it directly too, or just use the token printed at startup.
+`POST /__chimera/login` exchanges an `{"username","password"}` body (user `admin` by default) for the admin bearer token — this is what the dashboard's login form calls; scripts can call it directly too, or just use the token printed at startup.
 
 Every other endpoint is protected and requires:
 
 ```text
-Authorization: Bearer chimera-admin
+Authorization: Bearer <admin token>
 ```
 
 Available protected operations:
@@ -227,7 +227,7 @@ Example fault policy:
 
 ```bash
 curl -X POST \
-  -H 'Authorization: Bearer chimera-admin' \
+  -H "Authorization: Bearer $CHIMERA_ADMIN_TOKEN" \
   -H 'Content-Type: application/json' \
   http://localhost:8989/__chimera/faults \
   -d '{
