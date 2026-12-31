@@ -1,8 +1,10 @@
+# The credentials below are public defaults, so the port is published on loopback only. Change them
+# before setting CHIMERA_BIND to expose it.
 services:
   chimera:
     build: .
     ports:
-      - "8989:8989"
+      - "${CHIMERA_BIND:-127.0.0.1}:8989:8989"
     environment:
       CHIMERA_LISTEN: "0.0.0.0:8989"
       CHIMERA_PUBLIC_HOST: "localhost:8989"
