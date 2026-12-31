@@ -34,6 +34,8 @@
 #                                               the full CHIMERA_* list; only written
 #                                               once, at /etc/chimera/chimera.env —
 #                                               re-running deploy never overwrites it)
+#   CHIMERA_ADMIN_TOKEN and CHIMERA_ADMIN_PASSWORD are generated on the first
+#   deploy when unset.
 # ============================================================================
 
 set -euo pipefail
@@ -189,20 +191,27 @@ _ssh "$SUDO mkdir -p /etc/chimera"
 _scp "$BUILD_DIR/chimera" "${USER}@${HOST}:/tmp/chimera.new"
 _ssh "$SUDO install -m 755 /tmp/chimera.new $REMOTE_BIN && rm -f /tmp/chimera.new"
 
+# Only installed when the host has no env file yet, so these are generated once.
+gen_secret() { head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n'; }
+PREV_UMASK="$(umask)"; umask 077
 cat > "$BUILD_DIR/chimera.env" <<ENVEOF
 CHIMERA_LISTEN=0.0.0.0:${CHIMERA_PORT}
 CHIMERA_PUBLIC_HOST=${HOST}:${CHIMERA_PORT}
 CHIMERA_USERNAME=${CHIMERA_USERNAME:-administrator@vsphere.local}
 CHIMERA_PASSWORD=${CHIMERA_PASSWORD:-vmware}
-CHIMERA_ADMIN_TOKEN=${CHIMERA_ADMIN_TOKEN:-chimera-admin}
+CHIMERA_ADMIN_TOKEN=${CHIMERA_ADMIN_TOKEN:-$(gen_secret)}
+CHIMERA_ADMIN_PASSWORD=${CHIMERA_ADMIN_PASSWORD:-$(gen_secret)}
 CHIMERA_VMS_PER_POOL=${CHIMERA_VMS_PER_POOL:-4}
 CHIMERA_FIXTURE_SIZE_MB=${CHIMERA_FIXTURE_SIZE_MB:-16}
 ENVEOF
 _scp "$BUILD_DIR/chimera.env" "${USER}@${HOST}:/tmp/chimera.env.new"
+umask "$PREV_UMASK"
 # Never clobber an operator's existing env file on redeploy — only the binary/unit update.
 _ssh "
     if [ ! -f $REMOTE_ENV ]; then
         $SUDO install -m 640 /tmp/chimera.env.new $REMOTE_ENV
+    elif $SUDO grep -qx 'CHIMERA_ADMIN_TOKEN=chimera-admin' $REMOTE_ENV; then
+        echo 'WARNING: ${REMOTE_ENV} still has the published default admin token; change CHIMERA_ADMIN_TOKEN and CHIMERA_ADMIN_PASSWORD.'
     fi
     rm -f /tmp/chimera.env.new
 "
@@ -220,6 +229,8 @@ ExecStart=/usr/local/bin/chimera serve
 Restart=on-failure
 RestartSec=5s
 DynamicUser=yes
+StateDirectory=chimera
+StateDirectoryMode=0700
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
@@ -288,6 +299,7 @@ deploy_ui_checklist "service" "$(_ssh_batch "$SUDO systemctl is-active chimera.s
 deploy_ui_checklist "health"  "$(_ssh_batch "curl -sk -o /dev/null -w '%{http_code}' ${LAB_SCHEME}://127.0.0.1:${CHIMERA_PORT}/__chimera/health" | tr -d '\r')"
 
 chimera_print_success "$HOST" 0
+info "Admin token and password: ssh ${USER}@${HOST} ${SUDO} grep ^CHIMERA_ADMIN_ ${REMOTE_ENV}"
 
 # ── Step 6: wire up the transiva integration test ──
 if $SKIP_SMOKE; then
