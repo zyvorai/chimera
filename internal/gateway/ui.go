@@ -1,4 +1,4 @@
-// Copyright 2026 Zyvor AI Labs · https://zyvor.dev
+// Copyright 2027 Zyvor AI Labs · https://zyvor.dev
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 package gateway
@@ -195,7 +195,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var
     <div><div class="footer-label">Persona</div><div class="footer-value"><span class="online">Active</span> · vSphere</div></div>
     <div><div class="footer-label">Administrator</div><div class="footer-value" id="footerUser">administrator@vsphere.local</div></div>
     <div><div class="footer-label">System time</div><div class="footer-value" id="systemTime">--</div></div>
-    <div class="copyright">© 2026 Zyvor Chimera<small>Version <span id="sideVersion">dev</span></small></div>
+    <div class="copyright">© 2027 Zyvor Chimera<small>Version <span id="sideVersion">dev</span></small></div>
   </div>
 </footer>
 </main>
